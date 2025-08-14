@@ -1,14 +1,25 @@
 {
-  "name": "@orpc/contract-first-playground",
+  "name": "@unnoq/contract-first-playground",
   "type": "module",
-  "version": "1.7.11",
-  "private": true,
+  "version": "0.0.0",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
+    "build": "tsdown",
+    "publish": "pnpm publish --access public",
     "dev": "tsx --watch src/main.ts",
     "start": "tsx src/main.ts",
     "type:check": "tsc --noEmit"
   },
-  "devDependencies": {
+  "dependencies": {
     "@orpc/client": "next",
     "@orpc/contract": "next",
     "@orpc/json-schema": "next",
@@ -16,10 +27,14 @@
     "@orpc/server": "next",
     "@orpc/tanstack-query": "next",
     "@orpc/zod": "next",
-    "@tanstack/react-query": "^5.83.0",
-    "@types/node": "^22.15.30",
-    "tsx": "^4.20.3",
-    "typescript": "^5.8.3",
     "zod": "^4.0.14"
-  }
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@tanstack/react-query": "^5.83.0",
+    "tsdown": "^0.14.1",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  },
+  "packageManager": "pnpm@10.14.0+sha512.ad27a79641b49c3e481a16a805baa71817a04bbe06a38d17e60e2eaee83f6a146c6a688125f5792e48dd5ba30e7da52a5cda4c3992b9ccf333f9ce223af84748"
 }
